@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Appointment {
+  id                 String   @id @default(cuid())
+  nama_pasien        String
+  no_telepon         String
+  tanggal_lahir      DateTime?
+  identitas          String?
+  email              String?
+  tanggal_kunjungan  DateTime
+  jam_kunjungan      String
+  lokasi_klinik      LokasiKlinik
+  jenis_pemeriksaan  String
+  status_pembayaran  String?
+  catatan_medis      String?
+  status_kunjungan   StatusKunjungan @default(dijadwalkan)
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+
+  @@index([tanggal_kunjungan, lokasi_klinik])
+  @@index([no_telepon])
+}
+
+enum LokasiKlinik {
+  BSD
+  Cideng
+  TB_Simatupang
+}
+
+enum StatusKunjungan {
+  dijadwalkan
+  selesai
+  dibatalkan
+}
