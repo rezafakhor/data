@@ -1,0 +1,6 @@
+
+> backend@1.0.0 dev
+> tsx watch src/server.ts
+
+[dotenv@17.2.1] injecting env (0) from .env -- tip: 📡 observe env with Radar: https://dotenvx.com/radar
+Server listening on port 4000
